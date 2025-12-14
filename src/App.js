@@ -41,8 +41,8 @@ function App() {
   const filteredStudents = students
     .filter(student => selectedSubject === 'All' || student.Major === selectedSubject)
     .filter(student => 
-      student.Name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      student.Major.toLowerCase().includes(searchTerm.toLowerCase())
+      (student.Name ?? '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (student.Major ?? '').toLowerCase().includes(searchTerm.toLowerCase())
     );
 
   return (
