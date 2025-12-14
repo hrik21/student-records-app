@@ -61,6 +61,21 @@ body {
   font-size: 1rem;
 }
 
+.search-input {
+  padding: 10px 15px;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  font-size: 1rem;
+  min-width: 250px;
+  transition: all 0.3s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #764ba2;
+  box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+}
+
 .filter-section select {
   padding: 10px 15px;
   border: 2px solid #667eea;

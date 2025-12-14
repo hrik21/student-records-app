@@ -7,6 +7,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [selectedSubject, setSelectedSubject] = useState('All');
   const [subjects, setSubjects] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
     fetch('/sample.csv')
@@ -36,10 +37,13 @@ function App() {
     return <div className="loading">Loading student records...</div>;
   }
 
-  // Filter students based on selected subject
-  const filteredStudents = selectedSubject === 'All' 
-    ? students 
-    : students.filter(student => student.Major === selectedSubject);
+  // Filter students based on selected subject and search term
+  const filteredStudents = students
+    .filter(student => selectedSubject === 'All' || student.Major === selectedSubject)
+    .filter(student => 
+      student.Name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      student.Major.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
   return (
     <div className="App">
@@ -49,6 +53,13 @@ function App() {
       </header>
 
       <div className="filter-section">
+        <input
+          type="text"
+          placeholder="Search by name or major..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="search-input"
+        />
         <label htmlFor="subject-filter">Filter by Subject:</label>
         <select 
           id="subject-filter"
